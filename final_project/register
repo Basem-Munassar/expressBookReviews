@@ -1,0 +1,5 @@
+﻿Command:
+curl -sS -X POST http://localhost:5000/register -H 'Content-Type: application/json' -d '{"username":"evidence-user-2026","password":"LabPass123!"}'
+
+Output:
+{"message":"User successfully registered. Now you can login"}
