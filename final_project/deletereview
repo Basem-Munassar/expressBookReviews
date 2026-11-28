@@ -1,0 +1,17 @@
+﻿Setup: register this user, then log in and save the session cookie as session.txt.
+curl -sS -c session.txt -X POST http://localhost:5000/customer/login -H 'Content-Type: application/json' -d '{"username":"review-delete-evidence","password":"LabPass123!"}'
+
+Command (add a review before deleting it):
+curl -sS -b session.txt -X PUT "http://localhost:5000/customer/auth/review/1?review=Review%20to%20remove"
+Output:
+{"message":"Review added successfully."}
+
+Command (delete the signed-in user review):
+curl -sS -b session.txt -X DELETE http://localhost:5000/customer/auth/review/1
+Output:
+{"message":"Review deleted successfully."}
+
+Command (verify the review is removed):
+curl -sS http://localhost:5000/review/1
+Output:
+{}
