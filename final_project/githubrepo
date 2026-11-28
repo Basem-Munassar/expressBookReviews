@@ -1,0 +1,2 @@
+﻿Command: curl.exe -sS https://api.github.com/repos/Basem-Munassar/expressBookReviews | ConvertFrom-Json | Select-Object -ExpandProperty parent.full_name
+Output: ibm-developer-skills-network/expressBookReviews
