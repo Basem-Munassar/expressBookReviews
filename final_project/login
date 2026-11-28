@@ -1,0 +1,5 @@
+﻿Command:
+curl -sS -X POST http://localhost:5000/customer/login -H 'Content-Type: application/json' -d '{"username":"evidence-user-2026","password":"LabPass123!"}'
+
+Output:
+{"message":"User successfully logged in.","accessToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImV2aWRlbmNlLXVzZXItMjAyNiIsImlhdCI6MTc5NTg5NTY2NiwiZXhwIjoxNzk1ODk5MjY2fQ.fHFhxKwKh7xa0PQva6kZP7WKqBXIC-Jx1cYP15PQrlc"}
