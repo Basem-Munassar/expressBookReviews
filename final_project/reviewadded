@@ -1,0 +1,17 @@
+﻿Setup: register, then log in with the same credentials and save the session cookie as session.txt.
+curl -sS -c session.txt -X POST http://localhost:5000/customer/login -H 'Content-Type: application/json' -d '{"username":"evidence-user-2026","password":"LabPass123!"}'
+
+Command (add review):
+curl -sS -b session.txt -X PUT "http://localhost:5000/customer/auth/review/1?review=Good%20book"
+Output:
+{"message":"Review added successfully."}
+
+Command (modify the same user review):
+curl -sS -b session.txt -X PUT "http://localhost:5000/customer/auth/review/1?review=Excellent%20book"
+Output:
+{"message":"Review added successfully."}
+
+Command (retrieve reviews):
+curl -sS http://localhost:5000/review/1
+Output:
+{"evidence-user-2026":"Excellent book"}
